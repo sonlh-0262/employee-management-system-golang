@@ -1,0 +1,17 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/app/data
+      - ./exports:/app/exports
+
+  test:
+    image: golang:1.22
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: go test -race -v ./...
+    profiles:
+      - test
